@@ -1,6 +1,18 @@
 /** Types partagés entre le front (src/) et l'API (api/). */
 
-export type OrderStatus = "en_attente" | "payee" | "expediee" | "livree" | "annulee";
+export const ORDER_STATUSES = ["en_attente", "payee", "expediee", "livree", "annulee"] as const;
+export type OrderStatus = (typeof ORDER_STATUSES)[number];
+
+export type CancellationReason = "demande_client" | "rupture_stock" | "fraude_suspectee" | "autre";
+
+export interface Cancellation {
+  reason: CancellationReason;
+  comment?: string;
+  /** Date ISO 8601. */
+  cancelledAt: string;
+  /** Montant remboursé en centimes. */
+  refundCents: number;
+}
 
 export interface Product {
   id: string;
@@ -35,6 +47,8 @@ export interface Order {
   lines: OrderLine[];
   /** Total TTC en centimes. */
   totalCents: number;
+  /** Présent uniquement si la commande a été annulée. */
+  cancellation?: Cancellation;
 }
 
 export interface CartItem {

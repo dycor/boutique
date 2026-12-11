@@ -1,9 +1,19 @@
-import type { Order } from "../../../shared/types";
-import { Badge, Button, EmptyState, Spinner, Table, type TableColumn } from "../../components";
+import { useState } from "react";
+import { ORDER_STATUSES, type Order, type OrderStatus } from "../../../shared/types";
+import {
+  Badge,
+  Button,
+  EmptyState,
+  Select,
+  Spinner,
+  Table,
+  type TableColumn,
+} from "../../components";
 import { formatDate } from "../../lib/formatDate";
 import { formatPrice } from "../../lib/formatPrice";
 import { ORDER_STATUS } from "./orderStatus";
 import { useOrders } from "./useOrders";
+import styles from "./OrdersList.module.css";
 
 const columns: TableColumn<Order>[] = [
   { key: "id", header: "Référence", render: (order) => order.id },
@@ -24,26 +34,53 @@ const columns: TableColumn<Order>[] = [
   },
 ];
 
-export function OrdersList() {
-  const { data: orders, error, loading, reload } = useOrders();
+const statusOptions = [
+  { value: "", label: "Tous les statuts" },
+  ...ORDER_STATUSES.map((status) => ({ value: status, label: ORDER_STATUS[status].label })),
+];
 
-  if (loading) return <Spinner label="Chargement des commandes…" />;
-  if (error || !orders) {
+export function OrdersList() {
+  const [status, setStatus] = useState<OrderStatus | "">("");
+  const { data: orders, error, loading, reload } = useOrders(status || undefined);
+
+  function renderContent() {
+    if (loading) return <Spinner label="Chargement des commandes…" />;
+    if (error || !orders) {
+      return (
+        <EmptyState
+          title="Impossible de charger les commandes"
+          description={error?.message}
+          action={
+            <Button variant="secondary" onClick={reload}>
+              Réessayer
+            </Button>
+          }
+        />
+      );
+    }
+    if (orders.length === 0) {
+      return (
+        <EmptyState
+          title={status ? "Aucune commande avec ce statut" : "Aucune commande pour le moment"}
+        />
+      );
+    }
     return (
-      <EmptyState
-        title="Impossible de charger les commandes"
-        description={error?.message}
-        action={
-          <Button variant="secondary" onClick={reload}>
-            Réessayer
-          </Button>
-        }
-      />
+      <Table caption="Commandes" columns={columns} rows={orders} getRowKey={(order) => order.id} />
     );
   }
-  if (orders.length === 0) return <EmptyState title="Aucune commande pour le moment" />;
 
   return (
-    <Table caption="Commandes" columns={columns} rows={orders} getRowKey={(order) => order.id} />
+    <>
+      <div className={styles.filters}>
+        <Select
+          label="Statut"
+          options={statusOptions}
+          value={status}
+          onChange={(value) => setStatus(value as OrderStatus | "")}
+        />
+      </div>
+      {renderContent()}
+    </>
   );
 }
