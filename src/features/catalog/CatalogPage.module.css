@@ -1,0 +1,11 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--space-4);
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 0 0 var(--space-4);
+  color: var(--color-success-text);
+}

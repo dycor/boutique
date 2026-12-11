@@ -1,0 +1,328 @@
+{
+  "products": [
+    {
+      "id": "p01",
+      "name": "Carnet pointillé A5",
+      "description": "192 pages, papier 100 g, couverture lin.",
+      "category": "Papeterie",
+      "priceCents": 1490,
+      "stock": 40
+    },
+    {
+      "id": "p02",
+      "name": "Stylo plume acier",
+      "description": "Plume moyenne, cartouches standard.",
+      "category": "Papeterie",
+      "priceCents": 2490,
+      "stock": 12
+    },
+    {
+      "id": "p03",
+      "name": "Mug « Beffroi »",
+      "description": "Grès émaillé, 350 ml, passe au lave-vaisselle.",
+      "category": "Maison",
+      "priceCents": 1290,
+      "stock": 25
+    },
+    {
+      "id": "p04",
+      "name": "Tote bag coton bio",
+      "description": "Coton biologique 280 g, anses longues.",
+      "category": "Accessoires",
+      "priceCents": 1590,
+      "stock": 0
+    },
+    {
+      "id": "p05",
+      "name": "Affiche « Grand-Place » 50×70",
+      "description": "Impression giclée sur papier mat 250 g.",
+      "category": "Déco",
+      "priceCents": 2990,
+      "stock": 8
+    },
+    {
+      "id": "p06",
+      "name": "Gourde inox 750 ml",
+      "description": "Double paroi, garde le froid 24 h.",
+      "category": "Accessoires",
+      "priceCents": 2290,
+      "stock": 3
+    },
+    {
+      "id": "p07",
+      "name": "Sweat « Nord »",
+      "description": "Molleton coton bio, coupe unisexe.",
+      "category": "Textile",
+      "priceCents": 4990,
+      "stock": 15
+    },
+    {
+      "id": "p08",
+      "name": "Bougie parfumée genièvre",
+      "description": "Cire végétale, 40 h de combustion.",
+      "category": "Maison",
+      "priceCents": 1890,
+      "stock": 20
+    }
+  ],
+  "orders": [
+    {
+      "id": "CMD-1031",
+      "createdAt": "2026-11-14T09:12:00Z",
+      "customer": {
+        "name": "Camille Durand",
+        "email": "camille.durand@example.com"
+      },
+      "status": "livree",
+      "lines": [
+        {
+          "productId": "p01",
+          "productName": "Carnet pointillé A5",
+          "unitPriceCents": 1490,
+          "quantity": 2
+        },
+        {
+          "productId": "p03",
+          "productName": "Mug « Beffroi »",
+          "unitPriceCents": 1290,
+          "quantity": 1
+        }
+      ],
+      "totalCents": 4270
+    },
+    {
+      "id": "CMD-1032",
+      "createdAt": "2026-11-16T15:40:00Z",
+      "customer": {
+        "name": "Lucas Martin",
+        "email": "lucas.martin@example.com"
+      },
+      "status": "livree",
+      "lines": [
+        {
+          "productId": "p07",
+          "productName": "Sweat « Nord »",
+          "unitPriceCents": 4990,
+          "quantity": 1
+        }
+      ],
+      "totalCents": 4990
+    },
+    {
+      "id": "CMD-1033",
+      "createdAt": "2026-11-18T11:05:00Z",
+      "customer": {
+        "name": "Inès Lefebvre",
+        "email": "ines.lefebvre@example.com"
+      },
+      "status": "livree",
+      "lines": [
+        {
+          "productId": "p05",
+          "productName": "Affiche « Grand-Place » 50×70",
+          "unitPriceCents": 2990,
+          "quantity": 1
+        },
+        {
+          "productId": "p08",
+          "productName": "Bougie parfumée genièvre",
+          "unitPriceCents": 1890,
+          "quantity": 2
+        }
+      ],
+      "totalCents": 6770
+    },
+    {
+      "id": "CMD-1034",
+      "createdAt": "2026-11-21T08:30:00Z",
+      "customer": {
+        "name": "Hugo Dubois",
+        "email": "hugo.dubois@example.com"
+      },
+      "status": "annulee",
+      "lines": [
+        {
+          "productId": "p02",
+          "productName": "Stylo plume acier",
+          "unitPriceCents": 2490,
+          "quantity": 1
+        }
+      ],
+      "totalCents": 2490
+    },
+    {
+      "id": "CMD-1035",
+      "createdAt": "2026-11-23T19:22:00Z",
+      "customer": {
+        "name": "Léa Moreau",
+        "email": "lea.moreau@example.com"
+      },
+      "status": "livree",
+      "lines": [
+        {
+          "productId": "p06",
+          "productName": "Gourde inox 750 ml",
+          "unitPriceCents": 2290,
+          "quantity": 1
+        },
+        {
+          "productId": "p01",
+          "productName": "Carnet pointillé A5",
+          "unitPriceCents": 1490,
+          "quantity": 1
+        }
+      ],
+      "totalCents": 3780
+    },
+    {
+      "id": "CMD-1036",
+      "createdAt": "2026-11-26T13:47:00Z",
+      "customer": {
+        "name": "Nathan Leroy",
+        "email": "nathan.leroy@example.com"
+      },
+      "status": "expediee",
+      "lines": [
+        {
+          "productId": "p03",
+          "productName": "Mug « Beffroi »",
+          "unitPriceCents": 1290,
+          "quantity": 4
+        }
+      ],
+      "totalCents": 5160
+    },
+    {
+      "id": "CMD-1037",
+      "createdAt": "2026-11-29T10:15:00Z",
+      "customer": {
+        "name": "Chloé Roux",
+        "email": "chloe.roux@example.com"
+      },
+      "status": "expediee",
+      "lines": [
+        {
+          "productId": "p07",
+          "productName": "Sweat « Nord »",
+          "unitPriceCents": 4990,
+          "quantity": 2
+        },
+        {
+          "productId": "p04",
+          "productName": "Tote bag coton bio",
+          "unitPriceCents": 1590,
+          "quantity": 1
+        }
+      ],
+      "totalCents": 11570
+    },
+    {
+      "id": "CMD-1038",
+      "createdAt": "2026-12-02T17:03:00Z",
+      "customer": {
+        "name": "Mathis Fournier",
+        "email": "mathis.fournier@example.com"
+      },
+      "status": "payee",
+      "lines": [
+        {
+          "productId": "p08",
+          "productName": "Bougie parfumée genièvre",
+          "unitPriceCents": 1890,
+          "quantity": 1
+        }
+      ],
+      "totalCents": 1890
+    },
+    {
+      "id": "CMD-1039",
+      "createdAt": "2026-12-04T09:58:00Z",
+      "customer": {
+        "name": "Manon Girard",
+        "email": "manon.girard@example.com"
+      },
+      "status": "payee",
+      "lines": [
+        {
+          "productId": "p02",
+          "productName": "Stylo plume acier",
+          "unitPriceCents": 2490,
+          "quantity": 1
+        },
+        {
+          "productId": "p01",
+          "productName": "Carnet pointillé A5",
+          "unitPriceCents": 1490,
+          "quantity": 3
+        }
+      ],
+      "totalCents": 6960
+    },
+    {
+      "id": "CMD-1040",
+      "createdAt": "2026-12-06T14:26:00Z",
+      "customer": {
+        "name": "Théo Bonnet",
+        "email": "theo.bonnet@example.com"
+      },
+      "status": "payee",
+      "lines": [
+        {
+          "productId": "p05",
+          "productName": "Affiche « Grand-Place » 50×70",
+          "unitPriceCents": 2990,
+          "quantity": 2
+        }
+      ],
+      "totalCents": 5980
+    },
+    {
+      "id": "CMD-1041",
+      "createdAt": "2026-12-08T16:44:00Z",
+      "customer": {
+        "name": "Sarah Lambert",
+        "email": "sarah.lambert@example.com"
+      },
+      "status": "en_attente",
+      "lines": [
+        {
+          "productId": "p06",
+          "productName": "Gourde inox 750 ml",
+          "unitPriceCents": 2290,
+          "quantity": 1
+        }
+      ],
+      "totalCents": 2290
+    },
+    {
+      "id": "CMD-1042",
+      "createdAt": "2026-12-09T08:07:00Z",
+      "customer": {
+        "name": "Louis Fontaine",
+        "email": "louis.fontaine@example.com"
+      },
+      "status": "en_attente",
+      "lines": [
+        {
+          "productId": "p03",
+          "productName": "Mug « Beffroi »",
+          "unitPriceCents": 1290,
+          "quantity": 1
+        },
+        {
+          "productId": "p08",
+          "productName": "Bougie parfumée genièvre",
+          "unitPriceCents": 1890,
+          "quantity": 1
+        },
+        {
+          "productId": "p01",
+          "productName": "Carnet pointillé A5",
+          "unitPriceCents": 1490,
+          "quantity": 1
+        }
+      ],
+      "totalCents": 4670
+    }
+  ]
+}

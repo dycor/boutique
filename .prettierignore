@@ -1,0 +1,7 @@
+dist
+mcp/backlog/dist
+storybook-static
+playwright-report
+test-results
+coverage
+package-lock.json
