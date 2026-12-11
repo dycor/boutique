@@ -1,4 +1,5 @@
 import type { FastifyInstance } from "fastify";
+import { quantityError } from "../shared/cartRules";
 import { computeTotalCents } from "../shared/pricing";
 import type { Cart, Order } from "../shared/types";
 import type { Store } from "./store";
@@ -44,7 +45,8 @@ export function registerCartRoutes(app: FastifyInstance, store: Store) {
 
       const existing = store.cart.find((item) => item.productId === productId);
       const wanted = (existing?.quantity ?? 0) + quantity;
-      if (wanted > product.stock) return reply.code(409).send({ error: "Stock insuffisant" });
+      const error = quantityError(wanted, product.stock);
+      if (error) return reply.code(409).send({ error });
 
       if (existing) existing.quantity = wanted;
       else store.cart.push({ productId, quantity });
@@ -68,9 +70,8 @@ export function registerCartRoutes(app: FastifyInstance, store: Store) {
       if (!item) return reply.code(404).send({ error: "Article absent du panier" });
 
       const product = store.products.find((p) => p.id === item.productId)!;
-      if (request.body.quantity > product.stock) {
-        return reply.code(409).send({ error: "Stock insuffisant" });
-      }
+      const error = quantityError(request.body.quantity, product.stock);
+      if (error) return reply.code(409).send({ error });
       item.quantity = request.body.quantity;
       return toCart(store);
     },

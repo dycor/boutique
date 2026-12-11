@@ -42,6 +42,27 @@ describe("panier", () => {
     expect(response.statusCode).toBe(409);
   });
 
+  it("refuse plus de 5 exemplaires d'un même produit (PANIER-07)", async () => {
+    const app = buildServer();
+    await addItem(app, "p01", 3);
+    const response = await addItem(app, "p01", 3);
+
+    expect(response.statusCode).toBe(409);
+    expect(response.json()).toEqual({ error: "Limite de 5 exemplaires par produit atteinte." });
+  });
+
+  it("refuse de passer la quantité au-delà de 5 (PANIER-07)", async () => {
+    const app = buildServer();
+    await addItem(app, "p01", 5);
+    const response = await app.inject({
+      method: "PATCH",
+      url: "/api/cart/items/p01",
+      payload: { quantity: 6 },
+    });
+
+    expect(response.statusCode).toBe(409);
+  });
+
   it("refuse un produit en rupture", async () => {
     const app = buildServer();
     const response = await addItem(app, "p04", 1);

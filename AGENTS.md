@@ -30,6 +30,12 @@ Avant de rendre la main : `npm run lint && npm run typecheck && npm test` passen
 - Textes de l'interface en français.
 - Nouvelle dépendance : la signaler et la justifier avant de l'ajouter.
 
+## Backlog et wiki (serveur MCP `backlog`)
+
+- Outils : `search_tickets`, `get_ticket`, `get_doc` (pages : regles-commandes, regles-panier, glossaire, design-system).
+- Avant d'implémenter un ticket : lire le ticket avec `get_ticket` et les pages du wiki qu'il cite.
+- Prérequis : `npm run backlog` dans un terminal et `npm run mcp:build` après toute modification de `mcp/backlog/src`.
+
 ## Intégrer une maquette Figma
 
 - Récupérer la maquette par le serveur MCP de Figma ; les composants reliés par Code Connect se réutilisent tels quels.

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router";
+import { MAX_QUANTITY_PER_PRODUCT } from "../../../shared/cartRules";
 import type { Cart, CartItem, Order } from "../../../shared/types";
 import {
   Button,
@@ -99,7 +100,12 @@ export function CartPage() {
             variant="secondary"
             size="sm"
             aria-label={`Ajouter un ${item.productName}`}
-            disabled={pending}
+            title={
+              item.quantity >= MAX_QUANTITY_PER_PRODUCT
+                ? `${MAX_QUANTITY_PER_PRODUCT} exemplaires maximum par produit`
+                : undefined
+            }
+            disabled={pending || item.quantity >= MAX_QUANTITY_PER_PRODUCT}
             onClick={() => setQuantity(item, item.quantity + 1)}
           >
             +
@@ -132,6 +138,7 @@ export function CartPage() {
   return (
     <section>
       <h1>Panier</h1>
+      <p className={styles.hint}>{MAX_QUANTITY_PER_PRODUCT} exemplaires maximum par produit.</p>
       {message && (
         <p role="alert" className={styles.error}>
           {message}

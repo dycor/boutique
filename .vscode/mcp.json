@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "backlog": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/mcp/backlog/dist/index.js"]
+    }
+  }
+}

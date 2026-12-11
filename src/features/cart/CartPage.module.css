@@ -5,6 +5,12 @@
   gap: var(--space-6);
 }
 
+.hint {
+  margin: calc(-1 * var(--space-2)) 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
 .quantity {
   display: flex;
   align-items: center;
