@@ -4,6 +4,7 @@ const pages = [
   { name: "catalogue", path: "/" },
   { name: "panier-vide", path: "/panier" },
   { name: "commandes", path: "/admin/commandes" },
+  { name: "commande-detail", path: "/admin/commandes/CMD-1039" },
 ];
 
 for (const { name, path } of pages) {

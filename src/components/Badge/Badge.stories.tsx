@@ -15,3 +15,4 @@ export const Neutral: Story = { args: { tone: "neutral", children: "Livrée" } }
 export const Info: Story = { args: { tone: "info", children: "Payée" } };
 export const Success: Story = { args: { tone: "success", children: "Expédiée" } };
 export const Warning: Story = { args: { tone: "warning", children: "En attente" } };
+export const Danger: Story = { args: { tone: "danger", children: "Annulée" } };

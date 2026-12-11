@@ -1,9 +1,19 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { orders } from "../../../tests/fixtures/orders";
 import { mockFetch } from "../../../tests/mockFetch";
 import { OrdersList } from "./OrdersList";
+
+// Les références sont des liens vers le détail : le composant a besoin d'un routeur.
+function renderList() {
+  return render(
+    <MemoryRouter>
+      <OrdersList />
+    </MemoryRouter>,
+  );
+}
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -12,7 +22,7 @@ afterEach(() => {
 describe("OrdersList", () => {
   it("affiche une ligne par commande", async () => {
     mockFetch(orders);
-    render(<OrdersList />);
+    renderList();
 
     const table = await screen.findByRole("table", { name: "Commandes" });
     expect(within(table).getAllByRole("row")).toHaveLength(orders.length + 1);
@@ -20,7 +30,7 @@ describe("OrdersList", () => {
 
   it("affiche le statut et le montant de chaque commande", async () => {
     mockFetch(orders);
-    render(<OrdersList />);
+    renderList();
 
     const table = await screen.findByRole("table");
     expect(within(table).getByText("Payée")).toBeInTheDocument();
@@ -30,7 +40,7 @@ describe("OrdersList", () => {
 
   it("propose de réessayer en cas d'erreur", async () => {
     mockFetch({ error: "Serveur indisponible" }, 500);
-    render(<OrdersList />);
+    renderList();
 
     expect(await screen.findByText("Serveur indisponible")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Réessayer" })).toBeInTheDocument();
@@ -38,7 +48,7 @@ describe("OrdersList", () => {
 
   it("filtre par statut via l'API", async () => {
     const fetchMock = mockFetch(orders);
-    render(<OrdersList />);
+    renderList();
     await screen.findByRole("table");
 
     await userEvent.selectOptions(screen.getByLabelText("Statut"), "payee");
@@ -48,7 +58,7 @@ describe("OrdersList", () => {
 
   it("indique quand aucune commande ne correspond au filtre", async () => {
     const fetchMock = mockFetch(orders);
-    render(<OrdersList />);
+    renderList();
     await screen.findByRole("table");
 
     fetchMock.mockImplementation(async () => Response.json([]));

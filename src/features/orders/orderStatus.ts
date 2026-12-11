@@ -6,5 +6,5 @@ export const ORDER_STATUS: Record<OrderStatus, { label: string; tone: BadgeTone 
   payee: { label: "Payée", tone: "info" },
   expediee: { label: "Expédiée", tone: "success" },
   livree: { label: "Livrée", tone: "neutral" },
-  annulee: { label: "Annulée", tone: "neutral" },
+  annulee: { label: "Annulée", tone: "danger" },
 };

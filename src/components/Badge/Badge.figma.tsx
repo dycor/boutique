@@ -13,6 +13,7 @@ figma.connect(
         Info: "info",
         Success: "success",
         Warning: "warning",
+        Danger: "danger",
       }),
     },
     example: ({ label, tone }) => <Badge tone={tone}>{label}</Badge>,

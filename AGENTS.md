@@ -30,6 +30,22 @@ Avant de rendre la main : `npm run lint && npm run typecheck && npm test` passen
 - Textes de l'interface en français.
 - Nouvelle dépendance : la signaler et la justifier avant de l'ajouter.
 
+## Intégrer une maquette Figma
+
+- Récupérer la maquette par le serveur MCP de Figma ; les composants reliés par Code Connect se réutilisent tels quels.
+- Lister les composants et tokens à réutiliser avant d'écrire du code.
+- Vérifier visuellement : `npm run test:visual`, puis comparer à la capture Figma et corriger les écarts.
+
+Checklist avant de rendre un écran :
+
+- [ ] Aucune couleur ni taille en dur
+- [ ] Composants existants réutilisés, variantes passées par les props
+- [ ] États vide, chargement et erreur présents
+- [ ] Responsive vérifié à 375 px et à 1280 px
+- [ ] Libellés, contrastes, navigation clavier
+- [ ] Story ajoutée ou mise à jour pour tout composant modifié
+- [ ] Capture comparée à la maquette
+
 ## Méthode
 
 - Ticket flou : poser ses questions avant de coder (commande `/griller`), écrire les critères dans `docs/tickets/<ID>.md`.

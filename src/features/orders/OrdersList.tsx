@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { ORDER_STATUSES, type Order, type OrderStatus } from "../../../shared/types";
 import {
   Badge,
@@ -16,7 +17,11 @@ import { useOrders } from "./useOrders";
 import styles from "./OrdersList.module.css";
 
 const columns: TableColumn<Order>[] = [
-  { key: "id", header: "Référence", render: (order) => order.id },
+  {
+    key: "id",
+    header: "Référence",
+    render: (order) => <Link to={`/admin/commandes/${order.id}`}>{order.id}</Link>,
+  },
   { key: "date", header: "Date", render: (order) => formatDate(order.createdAt) },
   { key: "customer", header: "Client", render: (order) => order.customer.name },
   {
