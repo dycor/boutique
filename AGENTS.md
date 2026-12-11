@@ -63,6 +63,12 @@ Checklist avant de rendre un écran :
 - Tests à côté du code : `Composant.test.tsx`, `api/<ressource>.test.ts`, `shared/<module>.test.ts`.
 - Une règle métier = au moins un test.
 
+## Revue de code (`/review` et job CI)
+
+- Signaler en priorité : règle de ce fichier enfreinte, test supprimé ou affaibli, secret dans le code, montant en flottant, composant recréé, valeur en dur.
+- Ne pas commenter le formatage ni ce que vérifient déjà ESLint, Prettier et TypeScript.
+- La revue IA commente, elle ne bloque pas : un humain décide du merge.
+
 ## Interdits
 
 - Modifier ou supprimer un test existant pour le faire passer. Si un test semble faux : s'arrêter et le signaler.

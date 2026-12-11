@@ -15,3 +15,21 @@ verifier:
     - npm run lint
     - npm run typecheck
     - npm test
+
+# Revue IA : commente chaque merge request, ne bloque jamais le pipeline.
+# Variables CI à créer (masquées, protégées) : ANTHROPIC_API_KEY (clé dédiée et plafonnée), GITLAB_TOKEN.
+revue-ia:
+  stage: test
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  allow_failure: true
+  timeout: 10m
+  script:
+    - npm install -g @anthropic-ai/claude-code
+    - git fetch origin $CI_MERGE_REQUEST_TARGET_BRANCH_NAME
+    - git diff origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME...HEAD > mr.diff
+    - claude -p "$(cat scripts/prompt-revue.md)" --max-turns 10 --allowedTools "Read,Grep,Glob" > revue.md
+    - ./scripts/commenter-mr.sh revue.md
+  artifacts:
+    paths: [revue.md]
+    when: always
