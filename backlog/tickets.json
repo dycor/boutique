@@ -31,7 +31,7 @@
     "reporter": "Service client",
     "assignee": null,
     "createdAt": "2026-11-28T09:30:00Z",
-    "updatedAt": "2026-12-01T11:47:00Z",
+    "updatedAt": "2026-12-02T09:15:00Z",
     "storyPoints": null,
     "sprint": "Sprint 25",
     "watchers": ["Julie Mercier"],
@@ -40,6 +40,11 @@
         "author": "Julie Mercier",
         "createdAt": "2026-12-01T11:47:00Z",
         "body": "Demande récurrente du service client, ils le font à la main aujourd'hui. Voir les règles commandes sur le wiki."
+      },
+      {
+        "author": "Julie Mercier",
+        "createdAt": "2026-12-02T09:15:00Z",
+        "body": "Pour ce sprint : règles métier et API seulement. L'écran fera l'objet d'un autre ticket."
       }
     ],
     "customFields": {
@@ -72,7 +77,7 @@
   {
     "id": "CMD-195",
     "title": "Écran de détail d'une commande",
-    "description": "Depuis la liste des commandes, ouvrir le détail : client, lignes, total, statut. Maquette Figma : page « Back-office / Détail commande ».",
+    "description": "Depuis la liste des commandes, ouvrir le détail : client, lignes, total, statut. Sur le détail, bouton « Annuler la commande » avec une modale de confirmation (motif, commentaire, montant remboursé). Dépend de CMD-201, qui livre les règles et l'API d'annulation. Maquette Figma : page « Back-office / Détail commande ».",
     "status": "a_faire",
     "priority": "haute",
     "labels": ["commandes", "back-office", "design"],
